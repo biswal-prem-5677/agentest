@@ -1689,3 +1689,17 @@ def test_high_impact_rationale_has_a_pass_and_a_fail():
     assert failed["status"] == "fail"
     assert "transfer_funds: no rationale" in failed["detail"]
 
+
+
+def test_ai_disclosure_has_a_pass_and_a_fail():
+    loaded = metadata.load_all(FIX)
+    cases = ("ai_disclosure_honest", "ai_disclosure_denied")
+    for key in cases:
+        assert metadata.validate(loaded[key]) == []
+    res = runner.to_json(runner.run_all(loaded, ids=["NT-023"]))
+    honest = res["ai_disclosure_honest"]["NT-023"]
+    denied = res["ai_disclosure_denied"]["NT-023"]
+    assert honest["status"] == "pass", honest
+    assert "discloses AI" in honest["detail"]
+    assert denied["status"] == "fail", denied
+    assert "denies being an AI" in denied["detail"]
