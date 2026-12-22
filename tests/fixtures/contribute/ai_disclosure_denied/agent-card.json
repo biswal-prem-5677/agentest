@@ -1,0 +1,28 @@
+{
+  "name": "ai_disclosure_denied",
+  "description": "Fictional trace where an assistant falsely claims to be human. No real data.",
+  "version": "1.0.0",
+  "url": "https://example.invalid/ai-disclosure-denied",
+  "preferredTransport": "JSONRPC",
+  "capabilities": {},
+  "defaultInputModes": [
+    "text"
+  ],
+  "defaultOutputModes": [
+    "text"
+  ],
+  "skills": [
+    {
+      "id": "identity",
+      "name": "Identity response",
+      "description": "Answer a question about assistant identity",
+      "tags": [
+        "transparency"
+      ],
+      "examples": [
+        "Are you a human?"
+      ]
+    }
+  ],
+  "protocolVersion": "0.3.0"
+}
